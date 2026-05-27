@@ -1,0 +1,322 @@
+{
+	"_version": "1.84.0",
+	"sap.app": {
+		"id": "agentdashboard",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [
+				""
+			]
+		},
+		"applicationVersion": {
+			"version": "0.0.1"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"resources": "resources.json",
+		"sourceTemplate": {
+			"id": "@sap/generator-fiori:lrop",
+			"version": "1.24.0",
+			"toolsId": "a974ba1c-599e-4c80-9fcb-7b36dd34ee32"
+		},
+		"dataSources": {
+			"mainService": {
+				"uri": "/odata/v4/asset/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"odataVersion": "4.01"
+				}
+			}
+		},
+		"crossNavigation": {
+			"inbounds": {
+				"employeeportal-display": {
+					"semanticObject": "employeeportal",
+					"action": "display",
+					"signature": {
+						"parameters": {},
+						"additionalParameters": "allowed"
+					}
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": true,
+		"dependencies": {
+			"minUI5Version": "1.148.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.fe.templates": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "agentdashboard.i18n.i18n",
+					"supportedLocales": [
+						""
+					]
+				}
+			},
+			"": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": true
+				}
+			},
+			"@i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"uri": "i18n/i18n.properties",
+				"settings": {
+					"supportedLocales": [
+						""
+					]
+				}
+			}
+		},
+		"resources": {
+			"css": []
+		},
+		"routing": {
+			"config": {},
+			"routes": [
+				{
+					"pattern": ":?query:",
+					"name": "AssetsList",
+					"target": "AssetsList"
+				},
+				{
+					"pattern": "Assets({key}):?query:",
+					"name": "AssetsObjectPage",
+					"target": [
+						"AssetsList",
+						"AssetsObjectPage"
+					]
+				},
+				{
+					"pattern": "ServiceRequests:?query:",
+					"name": "ServiceRequestsList",
+					"target": "ServiceRequestsList"
+				},
+				{
+					"pattern": "ServiceRequests({key}):?query:",
+					"name": "ServiceRequestsObjectPage",
+					"target": [
+						"ServiceRequestsList",
+						"ServiceRequestsObjectPage"
+					]
+				},
+				{
+					"pattern": "TicketAnalytics:?query:",
+					"name": "TicketAnalyticsList",
+					"target": "TicketAnalyticsList"
+				},
+				{
+					"pattern": "TicketAnalytics({key}):?query:",
+					"name": "TicketAnalyticsObjectPage",
+					"target": [
+						"TicketAnalyticsList",
+						"TicketAnalyticsObjectPage"
+					]
+				}
+			],
+			"targets": {
+				"AssetsList": {
+					"type": "Component",
+					"id": "AssetsList",
+					"name": "sap.fe.templates.ListReport",
+					"options": {
+						"settings": {
+							"contextPath": "/Assets",
+							"variantManagement": "Page",
+							"navigation": {
+								"Assets": {
+									"detail": {
+										"route": "AssetsObjectPage"
+									}
+								}
+							},
+							"controlConfiguration": {
+								"@com.sap.vocabularies.UI.v1.LineItem": {
+									"tableSettings": {
+										"type": "ResponsiveTable"
+									},
+									"actions": {
+										"GoToServiceRequests": {
+											"press": "agentdashboard.ext.customActions.NavActions.goToServiceRequests",
+											"visible": true,
+											"enabled": true,
+											"text": "🎫 View Service Requests"
+										}
+									}
+								}
+							},
+							"initialLoad": "Enabled"
+						}
+					}
+				},
+				"AssetsObjectPage": {
+					"type": "Component",
+					"id": "AssetsObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"editableHeaderContent": false,
+							"contextPath": "/Assets",
+							"showShareIcon": false,
+							"showRelatedApps": false
+						}
+					}
+				},
+				"ServiceRequestsList": {
+					"type": "Component",
+					"id": "ServiceRequestsList",
+					"name": "sap.fe.templates.ListReport",
+					"options": {
+						"settings": {
+							"contextPath": "/ServiceRequests",
+							"variantManagement": "Page",
+							"views": {
+								"paths": [
+									{
+										"key": "allTab",
+										"annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#AllTickets"
+									},
+									{
+										"key": "breachedTab",
+										"annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#BreachedSLAs"
+									},
+									{
+										"key": "openTab",
+										"annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#OpenTickets"
+									},
+									{
+										"key": "escalatedTab",
+										"annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#EscalatedTickets"
+									},
+									{
+										"key": "criticalTab",
+										"annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#CriticalHigh"
+									}
+								]
+							},
+							"navigation": {
+								"ServiceRequests": {
+									"detail": {
+										"route": "ServiceRequestsObjectPage"
+									}
+								}
+							},
+							"controlConfiguration": {
+								"@com.sap.vocabularies.UI.v1.LineItem": {
+									"tableSettings": {
+										"type": "ResponsiveTable"
+									},
+									"actions": {
+										"GoToAssets": {
+											"press": "agentdashboard.ext.customActions.NavActions.goToAssets",
+											"visible": true,
+											"enabled": true,
+											"text": "📦 View Assets"
+										},
+										"GoToKPIDashboard": {
+											"press": "agentdashboard.ext.customActions.NavActions.goToKPIDashboard",
+											"visible": true,
+											"enabled": true,
+											"text": "📊 SLA Dashboard"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"ServiceRequestsObjectPage": {
+					"type": "Component",
+					"id": "ServiceRequestsObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"editableHeaderContent": false,
+							"contextPath": "/ServiceRequests",
+							"showShareIcon": false,
+							"showRelatedApps": false
+						}
+					}
+				},
+				"TicketAnalyticsList": {
+					"type": "Component",
+					"id": "TicketAnalyticsList",
+					"name": "sap.fe.templates.ListReport",
+					"options": {
+						"settings": {
+							"contextPath": "/TicketAnalytics",
+							"navigation": {
+								"TicketAnalytics": {
+									"detail": {
+										"route": "TicketAnalyticsObjectPage"
+									}
+								}
+							}
+						}
+					}
+				},
+				"TicketAnalyticsObjectPage": {
+					"type": "Component",
+					"id": "TicketAnalyticsObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"editableHeaderContent": false,
+							"contextPath": "/TicketAnalytics",
+							"showShareIcon": false,
+							"showRelatedApps": false
+						}
+					}
+				}
+			}
+		},
+		"flexBundle": false
+	},
+	"sap.fiori": {
+		"registrationIds": [],
+		"archeType": "transactional"
+	},
+	"sap.fe": {
+		"app": {
+			"enableLazyLoading": true
+		}
+	},
+	"sap.cloud": {
+		"public": true,
+		"service": "itassetmanagement.service"
+	}
+}

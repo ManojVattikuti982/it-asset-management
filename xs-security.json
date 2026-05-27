@@ -1,0 +1,99 @@
+{
+  "xsappname": "it-asset-management",
+  "tenant-mode": "dedicated",
+  "description": "Security profile for IT Asset & Service Request Management System",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Employee - View own assets and raise service requests"
+    },
+    {
+      "name": "$XSAPPNAME.ITAgent",
+      "description": "IT Agent - Manage tickets and resolve incidents"
+    },
+    {
+      "name": "$XSAPPNAME.ITManager",
+      "description": "IT Manager - Manage assets and oversee all tickets"
+    },
+    {
+      "name": "$XSAPPNAME.Administrator",
+      "description": "Administrator - Full system access"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Employee",
+      "description": "Employee role - raise service requests, view own assets",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    },
+    {
+      "name": "ITAgent",
+      "description": "IT Agent role - resolve tickets, manage assigned work",
+      "scope-references": [
+        "$XSAPPNAME.ITAgent",
+        "$XSAPPNAME.Employee"
+      ]
+    },
+    {
+      "name": "ITManager",
+      "description": "IT Manager role - manage assets, oversee all tickets",
+      "scope-references": [
+        "$XSAPPNAME.ITManager",
+        "$XSAPPNAME.ITAgent",
+        "$XSAPPNAME.Employee"
+      ]
+    },
+    {
+      "name": "Administrator",
+      "description": "Administrator role - full system access",
+      "scope-references": [
+        "$XSAPPNAME.Administrator",
+        "$XSAPPNAME.ITManager",
+        "$XSAPPNAME.ITAgent",
+        "$XSAPPNAME.Employee"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "ITAM_Employee",
+      "description": "IT Asset Management - Employee",
+      "role-template-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    },
+    {
+      "name": "ITAM_ITAgent",
+      "description": "IT Asset Management - IT Agent",
+      "role-template-references": [
+        "$XSAPPNAME.ITAgent"
+      ]
+    },
+    {
+      "name": "ITAM_ITManager",
+      "description": "IT Asset Management - IT Manager",
+      "role-template-references": [
+        "$XSAPPNAME.ITManager"
+      ]
+    },
+    {
+      "name": "ITAM_Administrator",
+      "description": "IT Asset Management - Administrator",
+      "role-template-references": [
+        "$XSAPPNAME.Administrator"
+      ]
+    }
+  ],
+  "oauth2-configuration": {
+    "token-validity": 7200,
+    "redirect-uris": [
+      "https://*.hana.ondemand.com/**",
+      "https://*.cfapps.us10-001.hana.ondemand.com/**",
+      "https://*.cfapps.us10.hana.ondemand.com/**"
+    ]
+  },
+  "authorities-inheritance": false
+}

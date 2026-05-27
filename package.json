@@ -1,0 +1,106 @@
+{
+  "name": "it-asset-management",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/hana-client": "^2.28.20",
+    "@sap/xssec": "^4",
+    "express": "^5.2.1",
+    "passport": "^0.7.0"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4.0",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "mbt": "^1.2.49",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-employee-portal": "cds watch --open itam.employeeportal/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-employeeportal": "cds watch --open employeeportal/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-agentdashboard": "cds watch --open agentdashboard/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-employeee": "cds watch --open employeee/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy it-asset-management --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "private": true,
+  "cds": {
+    "server": {
+      "index": true
+    },
+    "requires": {
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa"
+        },
+        "db": {
+          "kind": "hana"
+        }
+      },
+      "auth": {
+        "kind": "dummy",
+        "users": {
+          "alice": {
+            "password": "alice",
+            "ID": "11111111-1111-1111-1111-111111111111",
+            "roles": [
+              "Employee"
+            ]
+          },
+          "bob": {
+            "password": "bob",
+            "ID": "22222222-2222-2222-2222-222222222222",
+            "roles": [
+              "Employee"
+            ]
+          },
+          "carol": {
+            "password": "carol",
+            "ID": "33333333-3333-3333-3333-333333333333",
+            "roles": [
+              "ITAgent"
+            ]
+          },
+          "david": {
+            "password": "david",
+            "ID": "44444444-4444-4444-4444-444444444444",
+            "roles": [
+              "ITAgent",
+              "IsSenior"
+            ]
+          },
+          "manager": {
+            "password": "manager",
+            "ID": "88888888-8888-8888-8888-888888888888",
+            "roles": [
+              "ITManager"
+            ]
+          },
+          "admin": {
+            "password": "admin",
+            "roles": [
+              "Employee",
+              "ITAgent",
+              "ITManager",
+              "Administrator"
+            ]
+          }
+        }
+      },
+      "destinations": true,
+      "html5-repo": true,
+      "workzone": true
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/employeeportal",
+    "app/agentdashboard",
+    "app/employeeportal"
+  ]
+}

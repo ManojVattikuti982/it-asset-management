@@ -1,0 +1,458 @@
+http://localhost:4004/odata/v4/asset/Employees
+
+###
+http://localhost:4004/odata/v4/asset/Assets
+
+###
+http://localhost:4004/odata/v4/asset/Assets?$expand=AssignedTo
+
+###
+http://localhost:4004/odata/v4/asset/Assets?$filter=Status eq 'Assigned'
+
+###
+http://localhost:4004/odata/v4/asset/Assets?$select=AssetTag,Name,Status
+
+###
+http://localhost:4004/odata/v4/ticket/ServiceRequests
+
+###
+http://localhost:4004/odata/v4/ticket/Comments
+
+###
+http://localhost:4004/odata/v4/ticket/ServiceRequests?$expand=comments
+
+###
+http://localhost:4004/odata/v4/ticket/ServiceRequests?$expand=Reporter,AssignedTo,comments
+
+###
+http://localhost:4004/odata/v4/ticket/ServiceRequests?$select=createdAt,createdBy,modifiedAt
+
+###
+http://localhost:4004/odata/v4/ticket/ServiceRequests?$filter=Priority eq 'High'
+
+### Create Service Request
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Content-Type: application/json
+
+{
+    "RequestType":"Incident",
+    "Title":"VPN Not Working",
+    "Description":"Unable to connect VPN",
+    "Priority":"Critical",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000001"
+}
+
+###
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Content-Type: application/json
+
+{
+    "RequestType":"Incident",
+    "Title":"Email Not Working",
+    "Description":"Cannot send emails",
+    "Priority":"High",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000002"
+}
+
+###
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$orderby=createdAt desc
+
+###
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$orderby=createdAt desc&$expand=Reporter,AssignedTo
+
+### assign ticket action
+POST http://localhost:4004/odata/v4/ticket/assignTicket
+Content-Type: application/json
+
+{
+    "ticketID":"e8b3991d-d068-4368-9437-27e06edfbf16",
+    "agentID":"e1000000-0000-0000-0000-000000000003"
+}
+
+###action resolve ticket
+POST http://localhost:4004/odata/v4/ticket/resolveTicket
+Content-Type: application/json
+
+{
+    "ticketID":"b594200d-bbfe-4361-af84-74fcc59561d4",
+    "resolution":"VPN profile reset completed"
+}
+
+###action escalate ticket
+POST http://localhost:4004/odata/v4/ticket/escalateTicket
+Content-Type: application/json
+
+{
+    "ticketID":"e8b3991d-d068-4368-9437-27e06edfbf16",
+    "reason":"Issue requires senior support"
+}
+
+###function get breachedSLAs
+GET http://localhost:4004/odata/v4/ticket/getBreachedSLAs()
+
+###
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$filter=Status eq 'Escalated'
+
+###action assign asset
+POST http://localhost:4004/odata/v4/asset/assignAsset
+Content-Type: application/json
+
+{
+    "assetID":"a1000000-0000-0000-0000-000000000002",
+    "employeeID":"e1000000-0000-0000-0000-000000000001"
+}
+
+###verify
+GET http://localhost:4004/odata/v4/asset/Assets?$expand=AssignedTo
+
+###action return asset
+POST http://localhost:4004/odata/v4/asset/returnAsset
+Content-Type: application/json
+
+{
+    "assetID":"a1000000-0000-0000-0000-000000000002"
+}
+
+###verify return asset
+GET http://localhost:4004/odata/v4/asset/Assets?$expand=AssignedTo
+
+###function get assets by employee
+GET http://localhost:4004/odata/v4/asset/getAssetsByEmployee(employeeID=e1000000-0000-0000-0000-000000000001)
+
+//round robin testing of tickets assigning
+###
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Content-Type: application/json
+
+{
+    "RequestType":"Incident",
+    "Title":"Printer Issue",
+    "Description":"Printer not responding",
+    "Priority":"Medium",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000001"
+}
+
+###
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Content-Type: application/json
+
+{
+    "RequestType":"Incident",
+    "Title":"Network Issue",
+    "Description":"Internet disconnecting",
+    "Priority":"High",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000002"
+}
+
+###
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Content-Type: application/json
+
+{
+    "RequestType":"ServiceRequest",
+    "Title":"Software Installation",
+    "Description":"Need VS Code",
+    "Priority":"Low",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000001"
+}
+
+###
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$orderby=createdAt desc&$expand=AssignedTo
+
+###
+GET http://localhost:4004/odata/v4/asset/Employees
+
+###
+POST http://localhost:4004/odata/v4/ticket/resolveTicket
+Content-Type: application/json
+
+{
+    "ticketID":"r1000000-0000-0000-0000-000000000001",
+    "resolution":"VPN gateway restarted successfully"
+}
+
+###
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$filter=Status eq 'Resolved'
+
+###scalate ticket
+POST http://localhost:4004/odata/v4/ticket/escalateTicket
+Content-Type: application/json
+
+{
+    "ticketID":"46202b45-5e18-4130-8f15-2ba7d85dff45",
+    "reason":"Critical VPN infrastructure failure"
+}
+
+###
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$expand=AssignedTo
+
+###COMMENT LOGGING
+GET http://localhost:4004/odata/v4/ticket/Comments
+
+###VERIFY ESCALATED TICKET
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$filter=Status eq 'Escalated'&$expand=AssignedTo
+
+###CREATE EXPIRED SLA TICKET
+PATCH http://localhost:4004/odata/v4/ticket/ServiceRequests(c835ee76-1040-4215-b264-05104f7b9037)
+Content-Type: application/json
+
+{
+    "SLADeadline":"2025-01-01T00:00:00Z",
+    "Status":"InProgress"
+}
+
+###function  beached
+GET http://localhost:4004/odata/v4/ticket/getBreachedSLAs()
+
+//TEST AUTHORIZATION
+### employee read tickets
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests
+Authorization: Basic employee employee
+
+###
+DELETE http://localhost:4004/odata/v4/ticket/ServiceRequests('r1000000-0000-0000-0000-000000000001')
+Authorization: Basic employee employee
+
+###
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests
+Authorization: Basic agent agent
+
+###CREATE ticket
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Authorization: Basic employee employee
+Content-Type: application/json
+
+{
+    "RequestType":"Incident",
+    "Title":"Mouse not working",
+    "Description":"USB mouse failed",
+    "Priority":"Low",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000001"
+}
+
+###employee should not resolve ticket
+POST http://localhost:4004/odata/v4/ticket/resolveTicket
+Authorization: Basic employee employee
+Content-Type: application/json
+
+{
+    "ticketID":"b594200d-bbfe-4361-af84-74fcc59561d4",
+    "resolution":"Resolved"
+}
+
+###escalte
+POST http://localhost:4004/odata/v4/ticket/escalateTicket
+Authorization: Basic employee employee
+Content-Type: application/json
+
+{
+    "ticketID":"46202b45-5e18-4130-8f15-2ba7d85dff45",
+    "reason":"Critical VPN infrastructure failure"
+}
+
+###agent can resolve ticket
+POST http://localhost:4004/odata/v4/ticket/resolveTicket
+Authorization: Basic agent agent
+Content-Type: application/json
+
+{
+    "ticketID":"b594200d-bbfe-4361-af84-74fcc59561d4",
+    "resolution":"Resolved"
+}
+
+###escalte
+POST http://localhost:4004/odata/v4/ticket/escalateTicket
+Authorization: Basic agent agent
+Content-Type: application/json
+
+{
+    "ticketID":"46202b45-5e18-4130-8f15-2ba7d85dff45",
+    "reason":"Critical VPN infrastructure failure"
+}
+
+###  manager
+POST http://localhost:4004/odata/v4/ticket/resolveTicket
+Authorization: Basic manager manager
+Content-Type: application/json
+
+{
+    "ticketID":"b594200d-bbfe-4361-af84-74fcc59561d4",
+    "resolution":"Resolved"
+}
+
+###escalte
+POST http://localhost:4004/odata/v4/ticket/escalateTicket
+Authorization: Basic manager manager
+Content-Type: application/json
+
+{
+    "ticketID":"46202b45-5e18-4130-8f15-2ba7d85dff45",
+    "reason":"Critical VPN infrastructure failure"
+}
+
+### echo -n "manager:manager" | base64 generate token
+
+### manager asset assign
+POST http://localhost:4004/odata/v4/asset/assignAsset
+Authorization: Basic bWFuYWdlcjptYW5hZ2Vy
+Content-Type: application/json
+
+{
+    "assetID":"a1000000-0000-0000-0000-000000000002",
+    "employeeID":"e1000000-0000-0000-0000-000000000001"
+}
+
+###
+POST http://localhost:4004/odata/v4/asset/assignAsset
+Authorization: Basic agent agent
+Content-Type: application/json
+
+{
+    "assetID":"a1000000-0000-0000-0000-000000000002",
+    "employeeID":"e1000000-0000-0000-0000-000000000001"
+}
+
+###
+POST http://localhost:4004/odata/v4/asset/assignAsset
+Authorization: Basic manager manager
+Content-Type: application/json
+
+{
+    "assetID":"a1000000-0000-0000-0000-000000000002",
+    "employeeID":"e1000000-0000-0000-0000-000000000001"
+}
+
+### manager return asset
+POST http://localhost:4004/odata/v4/asset/returnAsset
+Authorization: Basic bWFuYWdlcjptYW5hZ2Vy
+Content-Type: application/json
+
+{
+    "assetID":"a1000000-0000-0000-0000-000000000002"
+}
+
+### agent return assent
+POST http://localhost:4004/odata/v4/asset/returnAsset
+Authorization: Basic agent agent
+Content-Type: application/json
+
+{
+    "assetID":"a1000000-0000-0000-0000-000000000002"
+}
+
+### manager reolve ticket
+POST http://localhost:4004/odata/v4/ticket/resolveTicket
+Authorization: Basic bWFuYWdlcjptYW5hZ2Vy
+Content-Type: application/json
+
+{
+    "ticketID":"b594200d-bbfe-4361-af84-74fcc59561d4",
+    "resolution":"VPN infrastructure restored"
+}
+
+### manager escalate ticket
+POST http://localhost:4004/odata/v4/ticket/escalateTicket
+Authorization: Basic bWFuYWdlcjptYW5hZ2Vy
+Content-Type: application/json
+
+{
+    "ticketID":"b594200d-bbfe-4361-af84-74fcc59561d4",
+    "reason":"Requires datacenter support"
+}
+
+###echo -n "admin:admin" | base64
+
+### admin reads everything
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$expand=Reporter,AssignedTo,comments
+Authorization: Basic YWRtaW46YWRtaW4=
+
+### admin create ticket
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Authorization: Basic YWRtaW46YWRtaW4=
+Content-Type: application/json
+
+{
+    "RequestType":"Incident",
+    "Title":"Database Down",
+    "Description":"Production DB unavailable",
+    "Priority":"Critical",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000001"
+}
+
+### admin assign asset
+POST http://localhost:4004/odata/v4/asset/assignAsset
+Authorization: Basic YWRtaW46YWRtaW4=
+Content-Type: application/json
+
+{
+    "assetID":"a1000000-0000-0000-0000-000000000002",
+    "employeeID":"e1000000-0000-0000-0000-000000000002"
+}
+
+### admin access breached SLAs
+GET http://localhost:4004/odata/v4/ticket/getBreachedSLAs()
+Authorization: Basic YWRtaW46YWRtaW4=
+
+###
+GET http://localhost:4004/odata/v4/ticket/getBreachedSLAs()
+Authorization: Basic employee employee
+
+
+//draft
+### draft enabled
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests
+Authorization: Basic admin admin
+
+### draft create
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Authorization: Basic employee employee
+Content-Type: application/json
+
+{
+    "RequestType":"Incident",
+    "Title":"Draft Test Ticket",
+    "Description":"Testing drafts",
+    "Priority":"Medium",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000001"
+}
+
+### draft to active
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests(ID=c63e067d-2d40-4604-a0db-d29d73e99c22,IsActiveEntity=false)/TicketService.draftActivate
+Authorization: Basic employee employee
+
+###
+POST http://localhost:4004/odata/v4/ticket/ServiceRequests
+Authorization: Basic employee employee
+Content-Type: application/json
+
+{
+    "RequestType":"Incident",
+    "Title":"Draft Incident",
+    "Description":"Draft Test",
+    "Priority":"Low",
+    "Reporter_ID":"e1000000-0000-0000-0000-000000000001"
+}
+
+
+### all records
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests
+Authorization: Basic admin admin
+
+### only drafts
+GET http://localhost:4004/odata/v4/ticket/ServiceRequests?$filter=IsActiveEntity eq false
+Authorization: Basic admin admin
+
+###
+http://localhost:4004/odata/v4/asset/ServiceRequests?$select=Title,Priority,Status,Priority_criticality,Status_criticality
+
+###
+http://localhost:4004/odata/v4/ticket/ServiceRequests?$select=Title,Priority,Priority_criticality,Status,Status_criticality
+
+###
+http://localhost:4004/odata/v4/asset/ServiceRequests?$select=Title,Priority,Priority_criticality
+
+###
+http://localhost:4004/odata/v4/asset/ServiceRequests?$select=Title,Priority,Status,Priority_criticality,Status_criticality,SLABreached_criticality
+
+###
+http://localhost:4004/odata/v4/asset/TicketAnalytics

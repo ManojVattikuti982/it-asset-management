@@ -1,0 +1,185 @@
+{
+  "_version": "1.84.0",
+  "sap.app": {
+    "id": "employeeportal",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.24.0",
+      "toolsId": "dc1ef055-f789-4404-b0a6-f6f168301186"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/ticket/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.01"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "employeeportal-display": {
+          "semanticObject": "employeeportal",
+          "action": "display",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.148.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "employeeportal.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ServiceRequestsList",
+          "target": "ServiceRequestsList"
+        },
+        {
+          "pattern": "ServiceRequests({key}):?query:",
+          "name": "ServiceRequestsObjectPage",
+          "target": "ServiceRequestsObjectPage"
+        },
+        {
+          "pattern": "ServiceRequests({key})/comments({key2}):?query:",
+          "name": "CommentsObjectPage",
+          "target": "CommentsObjectPage"
+        }
+      ],
+      "targets": {
+        "ServiceRequestsList": {
+          "type": "Component",
+          "id": "ServiceRequestsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ServiceRequests",
+              "variantManagement": "Page",
+              "navigation": {
+                "ServiceRequests": {
+                  "detail": {
+                    "route": "ServiceRequestsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ServiceRequestsObjectPage": {
+          "type": "Component",
+          "id": "ServiceRequestsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ServiceRequests",
+              "navigation": {
+                "comments": {
+                  "detail": {
+                    "route": "CommentsObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "CommentsObjectPage": {
+          "type": "Component",
+          "id": "CommentsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ServiceRequests/comments"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "itassetmanagement.service"
+  }
+}

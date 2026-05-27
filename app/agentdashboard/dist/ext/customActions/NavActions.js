@@ -1,0 +1,2 @@
+sap.ui.define(["sap/m/MessageToast"],function(o){"use strict";return{goToServiceRequests:function(o){window.location.hash="#/ServiceRequests"},goToAssets:function(o){window.location.hash="#/"},goToKPIDashboard:function(o){window.location.hash="#/TicketAnalytics"}}});
+//# sourceMappingURL=NavActions.js.map
